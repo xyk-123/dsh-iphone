@@ -3,6 +3,7 @@ build/
 dist/
 DerivedData/
 *.ipa
+!DSHClient-*-unsigned.ipa
 *.xcarchive
 *.dSYM
 

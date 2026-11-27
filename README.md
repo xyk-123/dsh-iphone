@@ -9,14 +9,17 @@
 iOS 16+ · SwiftUI · URLSession WebSocket · SQLite · 无第三方依赖
 ```
 
+> **想直接用？** 仓库根目录有打好的 `DSHClient-2.0.0-unsigned.ipa`，
+> 用 [Sideloadly](https://sideloadly.io/) 签一下就能装 —— 见下方[直接安装](#直接安装推荐给只是想用的)。
+
 <p align="center">
-  <img src="docs/images/home.png" width="300" alt="消息列表">
-  &nbsp;&nbsp;&nbsp;
-  <img src="docs/images/settings.png" width="300" alt="设置">
+  <img src="home.png" width="330" alt="消息列表">
+  &nbsp;&nbsp;
+  <img src="settings.png" width="330" alt="设置">
 </p>
 
 <p align="center">
-  <sub>会话按工作区分组 · 运行状态实时可见 · 每类提醒可单独开关</sub>
+  <sub>会话按工作区分组 · 每条会话显示轮次/步数 · 每类提醒可单独开关</sub>
 </p>
 
 ---
@@ -136,6 +139,48 @@ Agent 请求审批或提问时，会话底部会弹出操作卡片：
 
 ---
 
+## 直接安装（推荐给只是想用的）
+
+仓库根目录已经带了打好的包：
+
+```
+DSHClient-2.0.0-unsigned.ipa      3.2 MB（未签名，arm64 真机）
+```
+
+这是一个**未签名**的 IPA —— 需要你用 **Sideloadly** 用自己的 Apple ID 现场签名后安装。
+
+### 用 Sideloadly 安装
+
+Sideloadly 官网：**<https://sideloadly.io/>**（Windows / macOS 都有）
+
+1. **手机开启开发者模式**（iOS 16+ 必须）
+   ```
+   设置 → 隐私与安全性 → 开发者模式 → 打开 → 重启手机
+   ```
+2. **数据线连接 Mac/PC**，手机上点「信任此电脑」
+   （必须是数据线，很多充电线不带数据）
+3. **打开 Sideloadly**，把 `DSHClient-2.0.0-unsigned.ipa` 拖进窗口
+4. **填 Apple ID**（免费账号就行，不需要开发者账号；开了双重认证会要验证码）
+5. **选设备 → 点 Start**，等它签名并安装
+6. **装完信任证书**
+   ```
+   设置 → 通用 → VPN与设备管理 → 开发者 App → 你的 Apple ID → 信任
+   ```
+7. 回到桌面打开 **DSH 客户端**，点「连接」→ `+` 添加你的服务端
+
+### 注意事项
+
+| 事项 | 说明 |
+|---|---|
+| 免费 Apple ID 的包 **7 天过期** | 到期 App 会闪退，用 Sideloadly 重装同一个 IPA 即可，本地数据不丢 |
+| 同时最多 3 个自签 App | 免费账号限制，超了要先删一个 |
+| Bundle ID 冲突 | Sideloadly 窗口里可以改 Bundle ID，加个后缀就行 |
+| 第一次打开是空的 | 出于安全，仓库里的包**不含任何预置服务器**，需要自己填 |
+
+> 想自己改代码重新打包？看下面的「构建」章节。
+
+---
+
 ## 构建
 
 ```bash
@@ -156,16 +201,11 @@ bash build_unsigned_ipa.sh
 # 产物: dist/DSHClient-<版本>-unsigned.ipa
 ```
 
-然后用 [Sideloadly](https://sideloadly.io/) / AltStore / 自己的签名流程安装：
+产物在 `dist/` 下，是**未签名**包，安装方式见上面的
+[用 Sideloadly 安装](#用-sideloadly-安装)。
 
-1. iPhone 开启「设置 → 隐私与安全性 → 开发者模式」并重启
-2. 数据线连接 Mac，手机上点「信任此电脑」
-3. Sideloadly 拖入 IPA，填 Apple ID，Start
-4. 装完到「设置 → 通用 → VPN与设备管理」信任开发者证书
-
-> 免费 Apple ID 签名的 App 7 天过期，到期重新用 Sideloadly 装一次即可，本地数据不丢。
-
-也可以用 Xcode 直接跑：打开 `DSHClient.xcodeproj`，Signing & Capabilities 选 Team，连接真机 ⌘R。
+想用自己的证书直接装，也可以用 Xcode 跑：打开 `DSHClient.xcodeproj`，
+Signing & Capabilities 选 Team，连接真机 ⌘R。
 
 ---
 
