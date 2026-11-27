@@ -9,7 +9,7 @@
 iOS 16+ · SwiftUI · URLSession WebSocket · SQLite · 无第三方依赖
 ```
 
-> **想直接用？** 仓库根目录有打好的 `DSHClient-2.0.0-unsigned.ipa`，
+> **想直接用？** 点这里下载现成的包 → **[DSHClient-2.0.0-unsigned.ipa](https://github.com/xyk-123/dsh-ios/raw/main/DSHClient-2.0.0-unsigned.ipa)**（3.2 MB）
 > 用 [Sideloadly](https://sideloadly.io/) 签一下就能装 —— 见下方[直接安装](#直接安装推荐给只是想用的)。
 
 <p align="center">
@@ -143,9 +143,7 @@ Agent 请求审批或提问时，会话底部会弹出操作卡片：
 
 仓库根目录已经带了打好的包：
 
-```
-DSHClient-2.0.0-unsigned.ipa      3.2 MB（未签名，arm64 真机）
-```
+**[⬇ 下载 DSHClient-2.0.0-unsigned.ipa](https://github.com/xyk-123/dsh-ios/raw/main/DSHClient-2.0.0-unsigned.ipa)** — 3.2 MB，未签名，arm64 真机
 
 这是一个**未签名**的 IPA —— 需要你用 **Sideloadly** 用自己的 Apple ID 现场签名后安装。
 
@@ -159,7 +157,7 @@ Sideloadly 官网：**<https://sideloadly.io/>**（Windows / macOS 都有）
    ```
 2. **数据线连接 Mac/PC**，手机上点「信任此电脑」
    （必须是数据线，很多充电线不带数据）
-3. **打开 Sideloadly**，把 `DSHClient-2.0.0-unsigned.ipa` 拖进窗口
+3. **打开 Sideloadly**，把 [DSHClient-2.0.0-unsigned.ipa](https://github.com/xyk-123/dsh-ios/raw/main/DSHClient-2.0.0-unsigned.ipa) 拖进窗口
 4. **填 Apple ID**（免费账号就行，不需要开发者账号；开了双重认证会要验证码）
 5. **选设备 → 点 Start**，等它签名并安装
 6. **装完信任证书**
