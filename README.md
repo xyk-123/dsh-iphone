@@ -9,6 +9,16 @@
 iOS 16+ · SwiftUI · URLSession WebSocket · SQLite · 无第三方依赖
 ```
 
+<p align="center">
+  <img src="docs/images/home.png" width="300" alt="消息列表">
+  &nbsp;&nbsp;&nbsp;
+  <img src="docs/images/settings.png" width="300" alt="设置">
+</p>
+
+<p align="center">
+  <sub>会话按工作区分组 · 运行状态实时可见 · 每类提醒可单独开关</sub>
+</p>
+
 ---
 
 ## 为什么做这个
@@ -341,3 +351,13 @@ MIT，见 [LICENSE](LICENSE)。
 
 本项目与 DeepSeek 官方无关，是一个第三方客户端实现。
 使用时请遵守你所在环境的安全要求 —— DSH 能在服务器上执行代码，把它的凭据交给任何客户端前请自行评估风险。
+
+---
+
+## 反馈与建议
+
+有建议、优化想法或使用问题，欢迎邮件联系：
+
+**2771391294@qq.com**
+
+也欢迎直接提 Issue / Pull Request。
