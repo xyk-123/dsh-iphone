@@ -147,6 +147,9 @@ Agent 请求审批或提问时，会话底部会弹出操作卡片：
 
 这是一个**未签名**的 IPA —— 需要你用 **Sideloadly** 用自己的 Apple ID 现场签名后安装。
 
+> 也可以从 [Releases 页面](https://github.com/xyk-123/dsh-ios/releases) 下载 ——
+> 那边是每个版本固定的永久地址，不会随仓库更新失效。
+
 ### 用 Sideloadly 安装
 
 Sideloadly 官网：**<https://sideloadly.io/>**（Windows / macOS 都有）
