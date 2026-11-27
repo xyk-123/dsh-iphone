@@ -99,6 +99,8 @@ Agent 请求审批或提问时，会话底部会弹出操作卡片：
 
 ## 环境要求
 
+### 客户端
+
 | 项目 | 要求 |
 |---|---|
 | macOS | 13+ |
@@ -106,14 +108,28 @@ Agent 请求审批或提问时，会话底部会弹出操作卡片：
 | iOS | 16.0+ |
 | 设备 | iPhone / iPad（arm64 真机） |
 
-服务端需要是 **DeepSeek Harness 0.2.2-rc.5 或兼容版本**，并开启网页登录网关。
+### 服务端
+
+| 项目 | 要求 |
+|---|---|
+| DeepSeek Harness | **0.2.2-rc.5**（已验证版本，早期版本接口不兼容） |
+| Node.js | ≥ 22 |
+| 必需 bundle | `@deepseek-ai/dsh-base`、`@deepseek-ai/dsh-web-app` |
+| 必需能力 | HTTP RPC + WebSocket 多路复用 + `/api/file` 读取 |
+| 反向代理 | 必须支持 WebSocket 升级、关闭 buffering、`client_max_body_size ≥ 64m` |
+| 认证 | 可选。有登录网关最好；没有的话客户端自动进入免认证模式 |
+
+**完整配置说明见 [docs/SERVER-REQUIREMENTS.md](docs/SERVER-REQUIREMENTS.md)** ——
+里面写了最小 profile 配置、nginx 反代示例、密码与端口设置、完整端点白名单和排错表。
+
+> 文档里所有地址、域名、端口都是占位示例，请替换成你自己的。
 
 ---
 
 ## 构建
 
 ```bash
-git clone <this-repo>
+git clone https://github.com/xyk-123/dsh-ios.git
 cd dsh-ios
 
 # 只验证编译（不签名）
@@ -150,7 +166,14 @@ bash build_unsigned_ipa.sh
 3. 保存后自动登录并连接
 4. 到「消息」页就能看到会话
 
-服务端如果没有开登录网关（直接可访问），客户端同样能用 —— 只是登录步骤会被跳过。
+服务器有两种形态，客户端都支持：
+
+- **带登录网关**：填账号密码，客户端换 `dsh_session` Cookie
+- **裸跑 dsh web（无认证）**：`/dsh_login` 返回 404 时自动进入免认证模式，
+  账号密码随便填也能进 —— 但请只在纯内网这么用
+
+配置方法（密码、端口、TLS、反向代理）见
+[docs/SERVER-REQUIREMENTS.md](docs/SERVER-REQUIREMENTS.md)。
 
 ---
 

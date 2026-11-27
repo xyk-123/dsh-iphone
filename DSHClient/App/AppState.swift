@@ -16,7 +16,6 @@ final class AppState: ObservableObject {
 
     init() {
         servers = database.loadServers()
-        purgeLegacyTestData()
         activateDefaultServerIfNeeded()
         Task { await NotificationService.shared.requestAuthorizationIfNeeded() }
     }
@@ -59,18 +58,6 @@ final class AppState: ObservableObject {
 
     var defaultServer: ServerConfig? {
         servers.first(where: \.isDefault)
-    }
-
-    /// 清理旧测试版遗留在本机的预置服务端。
-    ///
-    /// 测试版曾把一条带测试凭据的服务端写进数据库；正式版启动时把它删掉，
-    /// 避免设备上继续留着一个预设条目。只按固定 id 精确删除，
-    /// 不会碰用户自己添加的服务端。
-    private func purgeLegacyTestData() {
-        let legacyId = "test-seed-egame"
-        guard servers.contains(where: { $0.id == legacyId }) else { return }
-        servers.removeAll { $0.id == legacyId }
-        database.deleteServer(id: legacyId)
     }
 
     var activeServer: ServerConfig? {

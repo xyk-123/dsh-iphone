@@ -70,7 +70,12 @@ final class AuthService {
             if payload?.already == true {
                 throw AuthError.network("服务器认为当前会话已登录，但没有下发新的 Cookie。请稍后重试。")
             }
-            throw AuthError.noCookie
+            // 200 但没下发 Cookie：这个部署没开登录网关，请求被直接放行
+            return ""
+
+        case 404:
+            // 连 /dsh_login 都不存在，说明服务端裸跑 dsh web，不需要登录
+            return ""
 
         case 401, 403:
             throw AuthError.badCredentials

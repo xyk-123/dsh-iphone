@@ -63,6 +63,7 @@
 | 跨服务端中转 | `Core/CrossServerBridge.swift` |
 | 服务端 CPU/内存 | `Core/ServerMetricsStore.swift` + `Models/ServerMetrics.swift` |
 | 缓存与建表 | `Core/AppDatabase.swift`、`Core/SQLiteDatabase.swift` |
+| 服务端要求文档 | `docs/SERVER-REQUIREMENTS.md` |
 
 ---
 

@@ -68,10 +68,9 @@ final class HTTPRPC {
         args: [String: JSONValue] = [:],
         timeout: TimeInterval? = nil
     ) async throws -> JSONValue {
-        guard let cookie, !cookie.isEmpty else {
-            notifyUnauthorized()
-            throw DSHRemoteError(code: "gateway/unauthorized", message: "登录状态已失效")
-        }
+        // 空 Cookie 合法：服务端没开登录网关时不需要它。
+        // 若其实要求认证，这次请求会拿到 302，下面会判定为登录失效。
+        let cookieValue = cookie ?? ""
         guard let url = URL(string: baseURL.absoluteString + "/api/" + endpoint) else {
             throw DSHRemoteError(code: "gateway/internal", message: "接口地址无效")
         }
@@ -89,7 +88,9 @@ final class HTTPRPC {
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.setValue("application/json", forHTTPHeaderField: "Accept")
-        request.setValue(cookie, forHTTPHeaderField: "Cookie")
+        if !cookieValue.isEmpty {
+            request.setValue(cookieValue, forHTTPHeaderField: "Cookie")
+        }
         request.setValue(AuthService.userAgent, forHTTPHeaderField: "User-Agent")
         request.httpBody = try? JSONSerialization.data(withJSONObject: envelope)
 
@@ -165,10 +166,7 @@ final class HTTPRPC {
     /// 服务端第一次会回 302 补一个版本号参数（缓存校验），所以这里手写一次
     /// 重定向跟随 —— 顺带保证 302 之后仍然带上 Cookie（系统自动跟随不保证保留自定义头）。
     func fetchServerFile(path: String) async throws -> Data {
-        guard let cookie, !cookie.isEmpty else {
-            notifyUnauthorized()
-            throw DSHRemoteError(code: "gateway/unauthorized", message: "登录状态已失效")
-        }
+        let cookieValue = cookie ?? ""
 
         var components = URLComponents(string: baseURL.absoluteString + "/api/file")
         components?.queryItems = [URLQueryItem(name: "path", value: path)]
@@ -180,7 +178,9 @@ final class HTTPRPC {
         for _ in 0..<3 {
             var request = URLRequest(url: current)
             request.httpMethod = "GET"
-            request.setValue(cookie, forHTTPHeaderField: "Cookie")
+            if !cookieValue.isEmpty {
+                request.setValue(cookieValue, forHTTPHeaderField: "Cookie")
+            }
             request.setValue(AuthService.userAgent, forHTTPHeaderField: "User-Agent")
             request.timeoutInterval = 45
 
