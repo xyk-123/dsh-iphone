@@ -90,7 +90,7 @@ Agent 请求审批或提问时，会话底部会弹出操作卡片：
 在 A 的会话里直接说：
 
 ```
-把 /root/data/disk/x.png 发送到 @B服务端:/root/inbox/
+把 /home/user/files/x.png 发送到 @B服务端:/home/user/inbox/
 ```
 
 **由客户端把文件从 A 搬到 B** —— 不需要告诉 Agent 对方的 IP、端口、账号密码。
