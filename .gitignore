@@ -1,0 +1,22 @@
+# 构建产物
+build/
+dist/
+DerivedData/
+*.ipa
+*.xcarchive
+*.dSYM
+
+# Xcode
+*.xcuserstate
+xcuserdata/
+*.xcscmblueprint
+*.xccheckout
+.project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist
+
+# macOS
+.DS_Store
+
+# 本地凭据与临时文件
+*.local.xcconfig
+.local/
+*.log
