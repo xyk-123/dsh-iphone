@@ -386,6 +386,19 @@ grep -rn "password\s*=\s*\"" DSHClient/ || echo "OK"
 
 ---
 
+## 关键词 / Keywords
+
+`dsh-ios` · `dsh-client` · `DeepSeek Harness` · `DSH` · `DSH 客户端` · `iOS 原生客户端` ·
+`SwiftUI` · `多服务端` · `实时任务进度` · `离线缓存` · `任务通知` · `跨服务端中转` ·
+`服务端监控` · `Sideloadly` · `self-hosted` · `AI Agent 客户端`
+
+> **本项目是独立客户端，不是 DSH 插件。**
+> 它通过 DSH 的远程接口（HTTP RPC + WebSocket 多路复用）连接你的服务端，
+> 不注入任何代码到 DSH 运行时里。如果你在找的是往 DSH 里加功能的插件，
+> 本项目不是 —— 但两者可以同时使用。
+
+---
+
 ## License
 
 MIT，见 [LICENSE](LICENSE)。
