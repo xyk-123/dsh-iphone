@@ -186,7 +186,7 @@ Sideloadly 官网：**<https://sideloadly.io/>**（Windows / macOS 都有）
 
 ```bash
 git clone https://github.com/xyk-123/dsh-iphone.git
-cd dsh-ios
+cd dsh-iphone
 
 # 只验证编译（不签名）
 xcodebuild -project DSHClient.xcodeproj -scheme DSHClient \
@@ -388,7 +388,7 @@ grep -rn "password\s*=\s*\"" DSHClient/ || echo "OK"
 
 ## 关键词 / Keywords
 
-`dsh-ios` · `dsh-client` · `DeepSeek Harness` · `DSH` · `DSH 客户端` · `iOS 原生客户端` ·
+`dsh-iphone` · `dsh-client` · `DSH iPhone 客户端` · `DeepSeek Harness` · `DSH` · `DSH 客户端` · `iOS 原生客户端` ·
 `SwiftUI` · `多服务端` · `实时任务进度` · `离线缓存` · `任务通知` · `跨服务端中转` ·
 `服务端监控` · `Sideloadly` · `self-hosted` · `AI Agent 客户端`
 
